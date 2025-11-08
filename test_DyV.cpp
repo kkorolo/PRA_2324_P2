@@ -1,6 +1,8 @@
 #include <iostream>
 #include <vector>
+#include<chrono>
 #include "DyV.h"
+
 using namespace std;
 int main(){
     vector<int> v1{1,2,4,6,34,36,52};
@@ -14,6 +16,47 @@ int main(){
     cout<<BusquedaBinaria(search2,v1,0,v1.size()-1)<<endl;
     cout<<BusquedaBinaria(search1_1,v2,0,v2.size()-1)<<endl;
     cout<<BusquedaBinaria_INV(search1,v3,0,v3.size()-1);
+
+    vector<int> arr = {8, 3, 1, 7, 0, 10, 2, 5, 4};
+//Quick sort
+    cout << "Original array: ";
+    for (int x : arr) cout << x << " ";
+    cout << endl;
+
+    cout<<"Quick sort with last element as pivot"<<endl;
+    auto start1 = std::chrono::system_clock::now();
+    quickSortPiLast(arr, 0, arr.size() - 1);
+    auto end1 = std::chrono::system_clock::now();
+
+    cout << "Sorted array:   ";
+    for (int x : arr) cout << x << " ";
+    cout << endl;
+    std::chrono::duration<double, std::milli> duration1 = end1 - start1;
+
+    cout<<"time consumed = "<<duration1.count()<<"ms"<<endl;
+
+    cout<<"Quick sort with first element as pivot"<<endl;
+    auto start2 = std::chrono::system_clock::now();
+    quickSortPiFirst(arr, 0, arr.size() - 1);
+    auto end2 = std::chrono::system_clock::now();
+    cout << "Sorted array:   ";
+    for (int x : arr) cout << x << " ";
+    cout << endl;
+    std::chrono::duration<double, std::milli> duration2 = end2 - start2;
+    cout<<"time consumed = " << duration2.count() << "ms"<<endl;
+
+
+    cout<<"Quick sort with last element as pivot"<<endl;
+    auto start3 = std::chrono::system_clock::now();
+    quickSortPiCentral(arr, 0, arr.size() - 1);
+    auto end3 = std::chrono::system_clock::now();
+    std::chrono::duration<double, std::milli> duration3 = end3 - start3;
+
+    cout << "Sorted array:   ";
+    for (int x : arr) cout << x << " ";
+    cout << endl;
+    cout<<"time consumed = "<< duration3.count()<<"ms"<<endl;
+
 
     return 0;
 }
